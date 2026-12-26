@@ -1,3 +1,47 @@
-# K-Life Hub v0.2
+# K-Life Hub v0.3.0
 
-PWA + bilingual practical guides. Copy all six files to existing repository root, commit and push. HTTPS or localhost required for service worker. Local storage only; no account, live API or AI. Budget defaults are illustrative. External links are not cached. Offline after initial successful online load; installation varies by browser. Existing saved IDs retained. Update cache version when changing offline assets.
+Bright Seoul-inspired hero, PWA, six existing service sections, and K-Travel tourism explorer.
+
+## Local test (Windows CMD)
+
+```cmd
+python -m http.server 8000
+```
+
+Open http://localhost:8000. Use HTTP, not double-clicking index.html (JSON fetch requires a server). Travel initially shows 20 manually curated attraction names across 17 regions, **not** a TourAPI response. The hero is an AI-generated illustration, not a documentary photo.
+
+## Real KTO data
+
+1. Apply for both services at data.go.kr: [English](https://www.data.go.kr/data/15101753/openapi.do), [Korean](https://www.data.go.kr/data/15101578/openapi.do). Verify approvals for the same account/key.
+2. Copy the general authentication key (Decoding). Never paste it into HTML, JS, commits, screenshots or chat.
+3. In GitHub repository Settings → Secrets and variables → Actions → New repository secret, set `TOUR_API_KEY` to the key.
+4. Copy this release's files into the existing repository root, including `.github` and `.gitignore`, preserving `.git`. Review `git status`, then `git add .`, commit and push. Default branch assumed `main`.
+5. In Settings → Pages → Build and deployment → Source choose **GitHub Actions** (not Deploy from a branch). This avoids the limitation that pushes made with GITHUB_TOKEN do not trigger branch-based Pages builds. In Actions, run Deploy K-Life Hub manually once if needed. Check that the github-pages environment permits main. 
+6. Actions → Refresh tourism data → Run workflow → main. The workflow runs the Python collector with the secret, commits only the two JSON snapshots, and the separate Pages deployment workflow runs after a successful refresh. Scheduled refresh at 04:15 KST daily (GitHub schedules may be delayed or disabled). Repository write permissions must allow the workflow to commit. If the workflow fails, inspect its logs without sharing the secret.
+7. Open the deployed site → Travel. Successful official data shows KTO snapshot timestamp and result count. Failure leaves prior data unchanged. This is a daily snapshot, not real-time search.
+
+Optional local collection (Windows CMD; replace placeholder privately, do not commit):
+
+```cmd
+set "TOUR_API_KEY=YOUR_PRIVATE_KEY"
+python scripts\update_tour.py
+set "TOUR_API_KEY="
+```
+
+Then commit only the JSON snapshots if desired. If another scheduled refresh has updated remote main, synchronize before pushing (`git pull --rebase` after committing your local changes).
+
+## Data scope and rights
+- Korean and English datasets collected separately. Each of 17 regions × 5 categories × 2 languages requests up to 30 records: at most 5,100 before deduplication; 170 calls per refresh. Not exhaustive. Festival entries are listings, not a guarantee of upcoming events; no date filtering in this version.
+- Address, coordinates, phone, name and content ID are mapped from TourAPI. Only photos explicitly labeled `Type1` are included, with provider attribution; other images are omitted. Review provider terms and per-image rights before commercial use. Official sources: https://api.visitkorea.or.kr/ and https://www.data.go.kr/.
+- Maps open Google Maps search links. There is no embedded map, no booking and no live AI in this release.
+- No API secret is stored in public files. GitHub Pages is for development/demo, not commercial operation.
+
+## Files
+- `index.html`, `travel.js`, `hero-korea.webp` — frontend
+- `data/tour-en.json`, `data/tour-ko.json` — initial lists or official snapshots
+- `scripts/update_tour.py` — collector (Python standard library)
+- `.github/workflows/tour-data.yml`, `.github/workflows/pages.yml` — refresh/deployment
+- `manifest.webmanifest`, `sw.js`, `icon-*.png` — PWA
+
+## Validation
+JavaScript syntax and Python compile checks performed. Live KTO API calls and GitHub deployment require user's approved key/repository configuration. 
