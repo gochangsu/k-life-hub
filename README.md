@@ -1,16 +1,3 @@
-# K-Life Hub MVP v0.1
+# K-Life Hub v0.2
 
-정적 웹앱 초기 버전. index.html을 브라우저에서 직접 열거나 프로젝트 폴더에서 `python -m http.server 8000` 실행 후 http://localhost:8000 접속.
-
-## 구현
-- 반응형 PC/모바일 홈, 6개 카테고리, 탐색/검색, AI Guide 미리보기, My Page
-- 영어/한국어 전환, 공식 정보 링크, 브라우저 localStorage 북마크
-- 외부 라이브러리 및 API 키 불필요
-
-## 제한
-- 검색은 내장된 카테고리 및 기관 정보 대상. 실제 AI, 로그인, DB, 자동 수집, 결제 미구현.
-- 공식 기관 링크는 실시간 접속 검증하지 않음.
-- 그림은 SVG로 제작한 서울풍 일러스트이며 실제 사진이 아님.
-
-## 다음 버전
-콘텐츠 데이터 JSON 분리 → 관광/생활 상세 데이터 → FastAPI 및 데이터베이스 → AI 가이드 → 배포.
+PWA + bilingual practical guides. Copy all six files to existing repository root, commit and push. HTTPS or localhost required for service worker. Local storage only; no account, live API or AI. Budget defaults are illustrative. External links are not cached. Offline after initial successful online load; installation varies by browser. Existing saved IDs retained. Update cache version when changing offline assets.
