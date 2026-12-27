@@ -86,3 +86,10 @@ Based on v0.3.2a. Replace only `index.html`, `sw.js`, and `README.md`.
 5. Verify deployment and mobile PWA. Reload if an old cached version appears; do not clear site data unless willing to lose local learning and saved information.
 
 Validation: Node syntax checks passed; Chromium 390px viewport with inline scripts, mocked storage and mocked network tested lesson counts, filter/search, marking, listening reveal, perfect quiz, My Page, Korean UI, Study navigation and Home. No JS page errors in those tests. Local HTTP navigation was blocked by the environment, so actual deployed storage persistence, PWA updates, Korean audio playback and live tourism data were not verified.
+
+## v0.3.4 — K-Culture
+- 14 curated bilingual culture topics, topic/search filters, saved-only view, My Page saved topics and checklist progress.
+- Official Korea.net English culture RSS headlines: no article body or photos. Initial JSON intentionally empty. Run `python scripts/update_culture.py` or Actions → Refresh culture data → Run workflow. Last valid snapshot survives collection failure. Daily schedule 04:35 KST (not guaranteed exact execution).
+- `pages.yml` adds Refresh culture data as deployment trigger; compare with your existing custom workflow before replacing. Existing tourism data files and workflow remain untouched. Verify Pages source is GitHub Actions, Actions write permissions and main branch rules permit bot commits.
+- RSS availability and republication terms must be checked before public automated collection / commercialization; if permission is unclear, keep only the official link and disable scheduled workflow. No live RSS fetch or device browser test performed here. English headlines remain English even in Korean mode.
+- Test category/search, bookmark persistence, My Page, checklist, RSS empty state, manual refresh and successful Pages deployment. Confirm previous Travel, Study and Language features.

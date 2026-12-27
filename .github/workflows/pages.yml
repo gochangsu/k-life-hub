@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ['Refresh tourism data']
+    workflows: ['Refresh tourism data', 'Refresh culture data']
     types: [completed]
     branches: [main]
 permissions:
