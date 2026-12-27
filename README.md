@@ -55,3 +55,11 @@ JavaScript syntax and Python compile checks performed. Live KTO API calls and Gi
 ## v0.3.2
 Includes 0.3.1a plus 12-school curated directory, search/filter, official links, saved schools, study guides, cost calculator, application checklist. Not a live admissions database. No tuition, deadlines or major availability asserted. Sources: https://www.studyinkorea.go.kr/ and university websites.
 Copy index.html and sw.js over the existing files; README optional. Preserve data/, scripts/, .github/, manifest, images and travel.js. Test locally before pushing.
+
+## v0.3.2a — UI stabilization
+- Mobile top navigation now wraps into a four-button row; bottom navigation retained.
+- Travel templates can be appended to the editable itinerary; explicit save and autosave status; existing localStorage key retained.
+- My Page displays saved itinerary and travel/study checklist progress. A missing savedPlacesPanel function no longer prevents the rest of My Page from loading.
+- AI Guide remains a preview, without an AI backend.
+- Update only index.html, sw.js, README.md. Preserve data/, travel.js, .github/ and credentials. If travel.js is missing or outdated, restore it from v0.3.1.
+- Tested using Chromium with inlined scripts and simulated localStorage at a 390px viewport; actual deployed network/PWA and physical devices not tested.
