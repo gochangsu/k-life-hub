@@ -52,6 +52,6 @@ JavaScript syntax and Python compile checks performed. Live KTO API calls and Gi
 - Existing TourAPI workflows remain unchanged. Details use fields already present in snapshots, not detailCommon2 or live hours.
 - Test via python -m http.server 8000. Check Travel filters, details, save/remove, reload, language switch and mobile.
 
-## v0.3.1a
-UX: actionable home shortcuts; Explore/AI distinction; expandable Travel guides; itinerary notes and checklist; stepped budget controls and chart.
+## v0.3.2
+Includes 0.3.1a plus 12-school curated directory, search/filter, official links, saved schools, study guides, cost calculator, application checklist. Not a live admissions database. No tuition, deadlines or major availability asserted. Sources: https://www.studyinkorea.go.kr/ and university websites.
 Copy index.html and sw.js over the existing files; README optional. Preserve data/, scripts/, .github/, manifest, images and travel.js. Test locally before pushing.
