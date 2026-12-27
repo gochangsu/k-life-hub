@@ -93,3 +93,7 @@ Validation: Node syntax checks passed; Chromium 390px viewport with inline scrip
 - `pages.yml` adds Refresh culture data as deployment trigger; compare with your existing custom workflow before replacing. Existing tourism data files and workflow remain untouched. Verify Pages source is GitHub Actions, Actions write permissions and main branch rules permit bot commits.
 - RSS availability and republication terms must be checked before public automated collection / commercialization; if permission is unclear, keep only the official link and disable scheduled workflow. No live RSS fetch or device browser test performed here. English headlines remain English even in Korean mode.
 - Test category/search, bookmark persistence, My Page, checklist, RSS empty state, manual refresh and successful Pages deployment. Confirm previous Travel, Study and Language features.
+
+
+## v0.3.4a
+문화 탐색 패널을 상단으로 이동, 버전 표시, 실용 가이드 펼치기 및 주제 필터 연결, 문화 소식/체험 체크리스트 바로가기 추가. 기존 데이터 및 워크플로는 덮어쓰지 않음.
