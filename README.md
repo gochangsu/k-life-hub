@@ -45,3 +45,13 @@ Then commit only the JSON snapshots if desired. If another scheduled refresh has
 
 ## Validation
 JavaScript syntax and Python compile checks performed. Live KTO API calls and GitHub deployment require user's approved key/repository configuration. 
+
+## v0.3.1 (2026-12-27)
+- Travel details dialog, validated map coordinates, directions link, local saved destinations and My Page.
+- Preserve deployed data and existing API secrets. Update only index.html, travel.js, sw.js and optionally README.md; do not overwrite data/ with starter snapshots.
+- Existing TourAPI workflows remain unchanged. Details use fields already present in snapshots, not detailCommon2 or live hours.
+- Test via python -m http.server 8000. Check Travel filters, details, save/remove, reload, language switch and mobile.
+
+## v0.3.1a
+UX: actionable home shortcuts; Explore/AI distinction; expandable Travel guides; itinerary notes and checklist; stepped budget controls and chart.
+Copy index.html and sw.js over the existing files; README optional. Preserve data/, scripts/, .github/, manifest, images and travel.js. Test locally before pushing.
