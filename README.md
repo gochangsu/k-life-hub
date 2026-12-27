@@ -63,3 +63,26 @@ Copy index.html and sw.js over the existing files; README optional. Preserve dat
 - AI Guide remains a preview, without an AI backend.
 - Update only index.html, sw.js, README.md. Preserve data/, travel.js, .github/ and credentials. If travel.js is missing or outdated, restore it from v0.3.1.
 - Tested using Chromium with inlined scripts and simulated localStorage at a 390px viewport; actual deployed network/PWA and physical devices not tested.
+
+## v0.3.3 — K-Language (2026-12-27)
+
+Based on v0.3.2a. Replace only `index.html`, `sw.js`, and `README.md`.
+
+- Hangul: 14 basic consonants + 10 basic vowels, with example syllables and approximate romanization.
+- Vocabulary: 26 beginner words/expressions; topic filter and Korean/English/romanization search.
+- Conversation: 12 phrases across daily life, food, travel and study.
+- Listening: reveal the phrase after listening; normal and slow Korean device TTS. Requires a browser with a Korean voice; not recorded native-speaker audio or pronunciation assessment.
+- Quiz: five randomized four-choice questions from the vocabulary bank, with feedback and score. Records cumulative answers, correct answers and best completed score.
+- My Learning / My Page: 62 markable learning items; local browser storage key `klife-language-v1`. No account sync. Existing storage keys are untouched.
+- English/Korean interface and links to official Korean learning resources. Starter content is authored locally, not a live dictionary API. AI Guide remains a preview.
+- Service worker cache version updated to v0.3.3.
+
+### Update / test
+
+1. `git status` and `git pull --ff-only` (only after checking local changes).
+2. Extract this ZIP into the existing project root. Keep `travel.js`, `data/`, `scripts/`, `.github/`, icons and the hero image.
+3. `python -m http.server 8000`; visit http://localhost:8000. Verify all six learning tabs, topic/search, mark/unmark, quiz, My Page, language switching, audio and existing services.
+4. Stop server and run `git add index.html sw.js README.md`, `git commit -m "v0.3.3 - K-Language beginner learning"`, `git push`.
+5. Verify deployment and mobile PWA. Reload if an old cached version appears; do not clear site data unless willing to lose local learning and saved information.
+
+Validation: Node syntax checks passed; Chromium 390px viewport with inline scripts, mocked storage and mocked network tested lesson counts, filter/search, marking, listening reveal, perfect quiz, My Page, Korean UI, Study navigation and Home. No JS page errors in those tests. Local HTTP navigation was blocked by the environment, so actual deployed storage persistence, PWA updates, Korean audio playback and live tourism data were not verified.
