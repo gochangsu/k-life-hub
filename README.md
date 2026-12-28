@@ -97,3 +97,13 @@ Validation: Node syntax checks passed; Chromium 390px viewport with inline scrip
 
 ## v0.3.4a
 문화 탐색 패널을 상단으로 이동, 버전 표시, 실용 가이드 펼치기 및 주제 필터 연결, 문화 소식/체험 체크리스트 바로가기 추가. 기존 데이터 및 워크플로는 덮어쓰지 않음.
+
+
+## v0.3.5 — K-Living (2026-12-28)
+- Based on v0.3.4a. Replace only index.html, sw.js, README.md; retain travel.js, assets, data, workflows and .git.
+- Six curated regions, three housing types, seven expandable guides with official links and working tool navigation; four additional official resource links.
+- Budget: 1–365 days, 30-day prorated housing and utilities, daily food and transport, one-off expenses and separate refundable deposit. Default example: KRW 2,140,000 expenses; KRW 2,440,000 cash including deposit. No live pricing or listings. Region and housing selection do not change prices automatically.
+- Explicit save for selected region, housing type, budget and eight checklist entries. My Page reads saved plan. Local storage key klife-living-v1; existing keys unchanged. Changes are not synced across devices.
+- Official references: https://www.gks.go.kr/ko/life/livingAndHousing.do ; https://global.seoul.go.kr/hmpg/main/main.do?lang=en ; https://www.moj.go.kr/immigration_eng/index.do . Verify immigration, banking, housing and insurance requirements for individual circumstances.
+- Tests: JS syntax and ZIP integrity; Chromium 390px with directly inserted source and mocked storage/network, region selection, budget calculations, invalid inputs, reset, save/read, Korean language, navigation across all categories. Actual deployed site, device storage persistence, PWA, live external links not end-to-end tested.
+- Apply after v0.3.4a; git pull --ff-only when worktree clean, copy files, local test via python -m http.server 8000, then git add index.html sw.js README.md; git commit -m "v0.3.5 - K-Living service"; git push.
