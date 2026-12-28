@@ -107,3 +107,7 @@ Validation: Node syntax checks passed; Chromium 390px viewport with inline scrip
 - Official references: https://www.gks.go.kr/ko/life/livingAndHousing.do ; https://global.seoul.go.kr/hmpg/main/main.do?lang=en ; https://www.moj.go.kr/immigration_eng/index.do . Verify immigration, banking, housing and insurance requirements for individual circumstances.
 - Tests: JS syntax and ZIP integrity; Chromium 390px with directly inserted source and mocked storage/network, region selection, budget calculations, invalid inputs, reset, save/read, Korean language, navigation across all categories. Actual deployed site, device storage persistence, PWA, live external links not end-to-end tested.
 - Apply after v0.3.4a; git pull --ff-only when worktree clean, copy files, local test via python -m http.server 8000, then git add index.html sw.js README.md; git commit -m "v0.3.5 - K-Living service"; git push.
+
+
+## v0.3.6 K-Business
+13 curated resources, 5 topic filters, bilingual keyword search, saved resources and 3 goal-specific checklists (4 items each). Notes and progress use klife-business-v1 in localStorage. No live jobs or investment advice. Existing data and workflows unchanged. Copy index.html, sw.js, README.md over v0.3.5 after git pull --ff-only; test locally and push.
