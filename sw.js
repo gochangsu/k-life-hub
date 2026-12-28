@@ -1,5 +1,5 @@
-const CACHE='klife-v0.3.7';
-const FILES=['./index.html','./css/app.css','./js/core.js','./js/ui.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./hero-korea.webp','./travel.js'];
+const CACHE='klife-v0.3.7a';
+const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./hero-korea.webp','./travel.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('klife-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;const dynamic=e.request.mode==='navigate'||/\/data\/(tour-(en|ko)|culture-news)\.json$/.test(u.pathname);if(dynamic){const key=e.request.mode==='navigate'?'./index.html':u.href;e.respondWith(fetch(e.request).then(async r=>{if(!r.ok)throw Error('network');const c=await caches.open(CACHE);await c.put(key,r.clone());return r}).catch(async()=>await (await caches.open(CACHE)).match(key)||new Response('Offline',{status:503})));return}e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request)||fetch(e.request)));});

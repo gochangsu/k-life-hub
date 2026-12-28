@@ -30,3 +30,7 @@
 
 ## 다음 단계
 사용자 검증 후 통합 안정화 보완 및 v0.4.0 데이터베이스 설계. 공개 데이터 사용 조건, 개인정보 보호, 서버 인증, 자동수집 및 백업 정책을 검토할 것.
+
+
+## v0.3.7a hotfix
+CSS and core/ui JavaScript are embedded in index.html to avoid missing split assets. Existing travel.js, data, images, workflows and localStorage keys are unchanged. Copy index.html, sw.js and README.md only. Existing css/js directories may remain. Reload after deployment; do not clear site storage.
