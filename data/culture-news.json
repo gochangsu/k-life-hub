@@ -1,7 +1,12 @@
 {
   "source": "https://www.korea.net/koreanet/rss/news/7",
-  "updated_at": "2026-12-27T23:13:25+00:00",
+  "updated_at": "2026-12-29T02:35:19+00:00",
   "items": [
+    {
+      "title": "Year of Red Sheep: exhibition explores animal's role, symbolism",
+      "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=305283",
+      "date": "2026-12-28 00:00:00.0"
+    },
     {
       "title": "[2026 in review] ⑧ How 1,576 Honorary Reporters covered Korea",
       "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=305236",
@@ -96,11 +101,6 @@
       "title": "2 pop-up spaces to promote Seoul's hosting of 2027 World Youth Day",
       "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=303524",
       "date": "2026-11-26 00:00:00.0"
-    },
-    {
-      "title": "Disney Plus Korea marks 5th year with pledges of more investment",
-      "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=303408",
-      "date": "2026-11-25 00:00:00.0"
     }
   ]
 }
